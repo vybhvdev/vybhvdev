@@ -12,4 +12,4 @@ Currently Working On:<br>AniStream - Anime streaming platform (Next.js 14, TypeS
 ![GitHub Streak](https://github-readme-streak-stats.herokuapp.com/?user=vybhvdev&theme=dark)
 ![Top Languages](https://github-readme-stats.vercel.app/api/top-langs/?username=vybhvdev&theme=dark&hide_border=true&layout=compact)
 ## 🏆 GitHub Trophies
-![GitHub Trophies](https://github-profile-trophy.vercel.app/?username=vybhvdev&theme=onedark&no-frame=false&no-bg=false&margin-w=4)
+![](https://github-profile-trophy.vercel.app/?username=vybhvdev&theme=onedark&no-frame=false&no-bg=false&margin-w=4)
