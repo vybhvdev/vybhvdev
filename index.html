@@ -217,8 +217,8 @@
   <div class="hero-inner">
     <div class="hero-badge"><span></span> Open to opportunities</div>
     <h1>Vaibhav<br><span class="dim">Developer.</span></h1>
-    <div class="hero-role">Modern Web &amp; Experience Designer</div>
-    <p class="hero-desc">Building high-impact web experiences and interactive platforms. Specialized in rapid prototyping and high-performance digital solutions.</p>
+    <div class="hero-role">Full-Stack Web &amp; Python Automation Developer</div>
+    <p class="hero-desc">Building full-stack web apps, developer tools, and lightweight Python/FFmpeg automation pipelines with clean UI and reliable performance.</p>
     <div class="btn-row">
       <a href="#projects" class="btn btn-primary">View Projects</a>
       <a href="#contact" class="btn btn-ghost">Get in Touch</a>
@@ -233,7 +233,7 @@
   <div class="section-inner">
     <div class="section-label">Work</div>
     <h2 class="section-title">Projects</h2>
-    <p class="section-sub">A collection of custom-built platforms and open-source tools.</p>
+    <p class="section-sub">Public repositories, web apps, and Python/FFmpeg automation tools — plus upstream PRs (<a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/1877" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">#1877</a>, <a href="https://github.com/harry0703/MoneyPrinterTurbo/pull/1920" target="_blank" rel="noopener noreferrer" style="color:var(--accent)">#1920</a>) to MoneyPrinterTurbo.</p>
     <div class="projects-grid" id="projectsGrid">
       <div class="state-box" id="projectsState">
         <div class="spinner"></div>
@@ -253,11 +253,13 @@
     <p class="section-sub">A little background.</p>
     <div class="about-grid">
       <div class="about-text">
-        <p>I'm a self-taught web developer and experience designer based in India. While my background is in pharmacy, I transitioned into the tech space to build products that merge clean aesthetics with high-performance code.</p>
-        <p>I specialize in <strong>Webflow</strong> for rapid, high-fidelity UI/UX and use modern stacks like <strong>Next.js</strong> and <strong>Supabase</strong> to power complex backends. My workflow is built around efficiency and scale, ensuring every pixel and every line of code serves a purpose.</p>
-        <p>Whether I'm designing streaming platforms, building custom analytics tools, or exploring web monetization, I focus on creating "cool shit" that actually engages users.</p>
+        <p>I'm a self-taught full-stack developer and automation builder based in India. With a background in pharmacy, I moved into software to build practical products that combine clean interfaces with dependable engineering.</p>
+        <p>On the web side, I work with <strong>Next.js</strong>, <strong>React</strong>, <strong>TypeScript</strong>, <strong>Node.js</strong>, <strong>PostgreSQL/Supabase</strong>, and <strong>MongoDB</strong>. On the automation side, I build low-memory <strong>Python</strong>, <strong>Pillow</strong>, and <strong>FFmpeg</strong> media pipelines designed to run even on mobile/Termux hardware.</p>
+        <p>Whether shipping interactive web applications, creator automation tools, or open-source contributions, I focus on clean architecture and code that works reliably end-to-end.</p>
         <div class="skills-wrap">
-          <span class="skill-pill">Webflow</span>
+          <span class="skill-pill">Python</span>
+          <span class="skill-pill">FFmpeg</span>
+          <span class="skill-pill">Pillow</span>
           <span class="skill-pill">Next.js</span>
           <span class="skill-pill">React</span>
           <span class="skill-pill">TypeScript</span>
@@ -265,9 +267,11 @@
           <span class="skill-pill">JavaScript</span>
           <span class="skill-pill">Node.js</span>
           <span class="skill-pill">Express</span>
+          <span class="skill-pill">PostgreSQL</span>
           <span class="skill-pill">Supabase</span>
+          <span class="skill-pill">MongoDB</span>
           <span class="skill-pill">Vercel</span>
-          <span class="skill-pill">API Design</span>
+          <span class="skill-pill">Webflow</span>
         </div>
       </div>
       <div class="about-stats">
@@ -376,14 +380,27 @@
       document.getElementById('statRepos').textContent = ownRepos.length;
       document.getElementById('statStars').textContent = totalStars;
 
-      if (ownRepos.length === 0) {
+      const HIDDEN_REPOS = new Set(['vybhvdev', 'vybhvdev.github.io', 'hentyx']);
+      const FEATURED_ORDER = ['SketchyStudio', 'tiffinbox', 'url-shortener', 'Flux', 'hanimyx', 'mangyx'];
+      const visibleRepos = ownRepos
+        .filter(r => !HIDDEN_REPOS.has(r.name))
+        .sort((a, b) => {
+          const ai = FEATURED_ORDER.indexOf(a.name);
+          const bi = FEATURED_ORDER.indexOf(b.name);
+          if (ai !== -1 || bi !== -1) {
+            return (ai === -1 ? 999 : ai) - (bi === -1 ? 999 : bi);
+          }
+          return (b.stargazers_count - a.stargazers_count) || (new Date(b.pushed_at) - new Date(a.pushed_at));
+        });
+
+      if (visibleRepos.length === 0) {
         state.innerHTML = '<div>No public repositories found.</div>';
         return;
       }
 
       state.remove();
 
-      ownRepos.slice(0, 12).forEach(repo => {
+      visibleRepos.slice(0, 12).forEach(repo => {
         const color = LANG_COLORS[repo.language] || '#6b7280';
         const card = document.createElement('a');
         card.className = 'project-card';
